@@ -1,0 +1,47 @@
+SELECT 
+    COUNT(Customer_ID) AS total_customers,
+    ROUND(AVG(Age), 2) AS avg_age,
+    MIN(Age) AS min_age,
+    MAX(Age) AS max_age
+FROM customers;
+
+SELECT 
+    Gender,
+    COUNT(Customer_ID) AS customer_count,
+    ROUND(100.0 * COUNT(Customer_ID) / (SELECT COUNT(*) FROM customers), 2) AS percentage,
+    ROUND(AVG(Age), 2) AS avg_age
+FROM customers
+GROUP BY Gender;
+
+SELECT 
+    Age_Group,
+    COUNT(Customer_ID) AS customer_count,
+    ROUND(100.0 * COUNT(Customer_ID) / (SELECT COUNT(*) FROM customers), 2) AS pct_share
+FROM customers
+GROUP BY Age_Group
+ORDER BY customer_count DESC;
+
+SELECT 
+    State,
+    COUNT(Customer_ID) AS total_customers,
+    COUNT(DISTINCT City) AS distinct_cities_covered
+FROM customers
+GROUP BY State
+ORDER BY total_customers DESC
+LIMIT 10;
+
+SELECT 
+    State,
+    SUM(CASE WHEN Age_Group = '18-25' THEN 1 ELSE 0 END) AS age_18_25,
+    SUM(CASE WHEN Age_Group = '26-35' THEN 1 ELSE 0 END) AS age_26_35,
+    SUM(CASE WHEN Age_Group = '36-45' THEN 1 ELSE 0 END) AS age_36_45,
+    SUM(CASE WHEN Age_Group = '46-55' THEN 1 ELSE 0 END) AS age_46_55,
+    SUM(CASE WHEN Age_Group IN ('56-65', '65+') THEN 1 ELSE 0 END) AS age_56_plus
+FROM customers
+GROUP BY State
+ORDER BY COUNT(Customer_ID) DESC
+LIMIT 5;
+
+
+
+
